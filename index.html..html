@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مراجعة Super Goal 2 – الفصل الأول</title>
+<meta name="claude:search" content="مراجعة تفاعلية في اللغة الإنجليزية للصف الثاني المتوسط، الفصل الأول. تقرأ الطالبة ملخص كل وحدة ثم تجيب عن أسئلة اختيار من متعدد مع تصحيح فوري وشرح ودرجة. Super Goal 2 quiz.">
+<style>
+:root{color-scheme:light;--bg:#eef4f8;--card:#fff;--ink:#14324a;--mut:#56707f;--acc:#0b7a75;--on:#fff;--ok:#d9f2e3;--no:#fbe0de;--line:#cddbe4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e1c27;--card:#172b39;--ink:#e8f1f6;--mut:#a3b9c7;--acc:#4cc5bd;--on:#06201e;--ok:#1d4a35;--no:#55292a;--line:#2d4657}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e1c27;--card:#172b39;--ink:#e8f1f6;--mut:#a3b9c7;--acc:#4cc5bd;--on:#06201e;--ok:#1d4a35;--no:#55292a;--line:#2d4657}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Tajawal,system-ui,sans-serif}
+main{max-width:560px;margin:auto;padding:20px 16px}
+h1{font-size:1.6rem;margin:0}p{margin:6px 0 14px;color:var(--mut)}
+button{display:block;width:100%;margin:8px 0;padding:13px 16px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+button.go{background:var(--acc);color:var(--on);border-color:var(--acc);text-align:center;font-weight:700}
+button.ok{background:var(--ok);border-color:var(--acc)}button.no{background:var(--no)}
+.en{direction:ltr;unicode-bidi:isolate;text-align:left}
+.q{font-size:1.25rem;font-weight:700;margin:16px 0}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);background:var(--acc);color:var(--on);padding:8px 14px;border-radius:10px;font-weight:700}h2{font-size:1.2rem;margin:28px 0 8px}.sum{background:var(--card);border-radius:12px;padding:6px 14px}
+.q.en{unicode-bidi:plaintext;white-space:pre-line;text-align:start}
+.score{font-size:3rem;font-weight:700;color:var(--acc);text-align:center}
+</style>
+</head>
+<body><main id="app"></main>
+<script>
+// كل سؤال: [النص، الإجابة الصحيحة، خطأ، خطأ، الشرح]
+const U=[
+["Are You Here on Vacation?",[
+["Where ___ you from?","are","is","am","مع you نستخدم are"],
+["She is from Japan. She is ___.","Japanese","Japan","Japaness","الجنسية من Japan هي Japanese"],
+["I ___ here on vacation.","am","are","is","مع I نستخدم am"],
+["___ he a student? – Yes, he is.","Is","Are","Do","سؤال verb be مع he"],
+["They ___ in Riyadh.","live","lives","living","المضارع البسيط مع they بدون s"]]],
+["What Are They Making?",[
+["He is ___ a cake.","making","make","makes","المضارع المستمر: is + verb-ing"],
+["What ___ they doing?","are","is","do","مع they نستخدم are"],
+["I am ___ a letter.","writing","writeing","write","نحذف e ثم نضيف ing"],
+["She is ___ in the pool.","swimming","swiming","swims","نضاعف m قبل ing"],
+["___ you studying now? – Yes, I am.","Are","Do","Is","سؤال المضارع المستمر يبدأ بـ be"]]],
+["Who’s Who?",[
+["He has short black ___.","hair","hairs","ear","hair لا تُجمع هنا"],
+["My father’s brother is my ___.","uncle","aunt","cousin","uncle: العم أو الخال"],
+["She ___ glasses.","wears","wear","wearing","مع she نضيف s"],
+["The boy ___ the red shirt is Ali.","in","on","at","in لوصف من يلبس شيئًا"],
+["___ is that man? – He’s my teacher.","Who","Where","When","Who للسؤال عن الشخص"]]],
+["Favorite Pastimes",[
+["I like ___ soccer.","playing","play","plays","like + verb-ing"],
+["She can ___ a horse.","ride","rides","riding","بعد can الفعل مجرد"],
+["___ he swim? – No, he can’t.","Can","Does","Is","الجواب بـ can’t فالسؤال بـ Can"],
+["My brother enjoys ___.","reading","read","to reads","enjoy + verb-ing"],
+["What do you do in your free ___?","time","hour","day","free time: وقت الفراغ"]]],
+["Is There Any Ice Cream?",[
+["Is there ___ milk?","any","a","many","any في السؤال"],
+["There are ___ apples on the table.","some","any","much","some في الجملة المثبتة"],
+["How ___ water do you drink?","much","many","more","much لغير المعدود"],
+["How ___ eggs do we need?","many","much","any","many للمعدود"],
+["There isn’t ___ bread.","any","some","many","any في النفي"]]],
+["What Was It Like?",[
+["I ___ at home yesterday.","was","were","am","مع I في الماضي was"],
+["They ___ in Jeddah last week.","were","was","are","مع they نستخدم were"],
+["___ the weather nice?","Was","Were","Did","weather مفرد"],
+["It ___ cold. It was hot.","wasn’t","weren’t","isn’t","نفي الماضي مع it: wasn’t"],
+["Where ___ you born?","were","was","did","مع you نستخدم were"]]]];
+const M=[
+[['We ___ from Egypt.','are','is','am','مع we نستخدم are'],['He is from China. He is ___.','Chinese','China','Chinian','الجنسية: Chinese'],['What ___ your name?','is','are','am','your name مفرد']],
+[['She is ___ TV now.','watching','watches','watch','is + verb-ing'],['We ___ playing.','are','is','am','مع we نستخدم are'],['___ he sleeping? – No, he isn’t.','Is','Are','Does','مع he نستخدم Is']],
+[['My mother’s sister is my ___.','aunt','uncle','niece','aunt: الخالة أو العمة'],['She has long ___ hair.','brown','tall','young','brown لون للشعر'],['He ___ a beard.','has','have','having','مع he نستخدم has']],
+[['I can’t ___.','cook','cooking','cooks','بعد can’t فعل مجرد'],['She likes ___ pictures.','drawing','draw','draws','like + verb-ing'],['___ you play tennis? – Yes, I can.','Can','Are','Is','السؤال عن القدرة بـ Can']],
+[['I’d like ___ apple.','an','a','any','an قبل صوت العلة'],['There is ___ rice in the bowl.','some','any','many','some في الجملة المثبتة'],['Are there ___ bananas?','any','a','much','any في السؤال']],
+[['We ___ happy yesterday.','were','was','are','مع we نستخدم were'],['She ___ at school on Friday. It’s a holiday.','wasn’t','weren’t','aren’t','نفي she في الماضي'],['___ they at the park? – Yes, they were.','Were','Was','Are','مع they نستخدم Were']]];
+// إكمال الحرف: الكلمة، معناها، الحرف الصحيح، حرفان خاطئان
+const L=[
+[['co_ntry','دولة','u','a','o','country'],['pass_ort','جواز سفر','p','b','q','passport'],['vaca_ion','إجازة','t','s','d','vacation'],['air_ort','مطار','p','b','d','airport']],
+[['wri_ing','يكتب','t','d','e','writing'],['swim_ing','يسبح','m','n','w','swimming'],['coo_ing','يطبخ','k','c','g','cooking'],['sl_eping','ينام','e','i','a','sleeping']],
+[['un_le','عم أو خال','c','k','s','uncle'],['cous_n','ابن العم','i','e','a','cousin'],['gla_ses','نظارة','s','c','z','glasses'],['bea_d','لحية','r','l','n','beard']],
+[['socc_r','كرة القدم','e','a','o','soccer'],['re_ding','قراءة','a','e','i','reading'],['dr_wing','رسم','a','o','e','drawing'],['hor_e','حصان','s','c','z','horse']],
+[['br_ad','خبز','e','a','i','bread'],['ch_ese','جبن','e','i','a','cheese'],['wat_r','ماء','e','a','u','water'],['chic_en','دجاج','k','c','g','chicken']],
+[['yest_rday','أمس','e','a','i','yesterday'],['weath_r','الطقس','e','a','o','weather'],['beauti_ul','جميل','f','v','p','beautiful'],['mus_um','متحف','e','i','a','museum']]];
+U.forEach((u,n)=>u[1].push(...M[n],...L[n].map(([w,ar,c,x,y,full])=>['أكملي الحرف الناقص ('+ar+')\n'+w,c,x,y,'الكلمة: '+full])));
+const S=[
+['نستخدم am مع I، و is مع he / she / it، و are مع you / we / they.','السؤال عن البلد: Where are you from?','الجنسية: Japan ← Japanese ، Saudi Arabia ← Saudi'],
+['المضارع المستمر لشيء يحدث الآن: am / is / are + الفعل + ing','مثال: She is cooking.','السؤال: What are you doing?','انتبه للإملاء: write ← writing ، swim ← swimming'],
+['للسؤال عن شخص: Who is that?','الأقارب: uncle عم أو خال، aunt عمة أو خالة، cousin ابن أو بنت العم أو الخال','الوصف: He has black hair. He wears glasses.'],
+['للهوايات: like / enjoy + الفعل + ing','مثال: I like reading.','للقدرة: can / can’t + الفعل المجرد','مثال: He can swim.'],
+['some في الجملة المثبتة، و any في السؤال والنفي.','How many للمعدود: How many eggs?','How much لغير المعدود: How much water?'],
+['ماضي verb be: was مع I / he / she / it، و were مع you / we / they.','النفي: wasn’t / weren’t','السؤال: Were you there? – Yes, I was.']];
+const app=document.getElementById('app'),mix=a=>[...a].sort(()=>Math.random()-.5);
+function el(tag,text,cls,box){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;(box||app).append(e);return e}
+function page(){app.innerHTML='';let score=0,done=0;const total=U.flatMap(u=>u[1]).length;
+el('h1','تدريب الإنجليزي – Super Goal 2');el('p','ثاني متوسط، الفصل الأول. اقرئي ملخص كل وحدة ثم أجيبي.');
+const bar=el('div','الدرجة: 0 / '+total,'bar');
+U.forEach((u,n)=>{el('h2',(n+1)+'. '+u[0],'en');const sum=el('section','','sum');S[n].forEach(t=>el('p',t,'',sum).dir='rtl');
+u[1].forEach(q=>{el('div',q[0],'q en');const box=el('div',''),opts=mix(q.slice(1,4));
+const bs=opts.map(o=>{const b=el('button',o,'en',box);b.onclick=()=>{if(box.dataset.done)return;box.dataset.done=1;done++;const r=o===q[1];if(r)score++;else b.classList.add('no');bs[opts.indexOf(q[1])].classList.add('ok');el('p',(r?'أحسنتِ! ':'الصحيح: '+q[1]+'. ')+q[4],'',box);bar.textContent='الدرجة: '+score+' / '+total+(done===total?' – انتهيتِ، صوّري الدرجة وأرسليها لمعلمتك':'')};return b})})});
+const again=el('button','إعادة المحاولة','go');again.onclick=()=>{page();scrollTo(0,0)}}
+page();
+</script>
+</body>
+</html>
